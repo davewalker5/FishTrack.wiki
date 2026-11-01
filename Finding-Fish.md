@@ -18,11 +18,11 @@ The documented model variant for automatic proposals is **Grounding DINO Tiny**,
 
 ### Proposal Settings
 
-The desktop interface exposes the principal Grounding DINO controls, including the prompt, score thresholds, processing device and maximum number of proposals. **Automatic review and automatic acceptance are separate choices.** For exact command-line option names and defaults, see [Settings and Configuration](settings-and-configuration.md).
+The desktop interface exposes the principal Grounding DINO controls, including the prompt, score thresholds, processing device and maximum number of proposals. **Automatic review and automatic acceptance are separate choices.** For exact command-line option names and defaults, see [[Settings and Configuration]].
 
 Automatic acceptance is deliberately optional: when using `--auto-roi --accept-auto-roi` without a review window, an empty proposal set causes the run to fail rather than silently track nothing. For unfamiliar footage, reviewing proposals is generally the better approach.
 
-If diagnostics are enabled, FishTrack can save `roi-proposals.json` (original suggestions and scores), `roi-proposals.jpg` (a labelled preview) and `selected-rois.json` (the regions actually accepted). These help distinguish a poor initial selection from a tracking failure later on. See [Diagnostics and Troubleshooting](diagnostics-and-troubleshooting.md).
+If diagnostics are enabled, FishTrack can save `roi-proposals.json` (original suggestions and scores), `roi-proposals.jpg` (a labelled preview) and `selected-rois.json` (the regions actually accepted). These help distinguish a poor initial selection from a tracking failure later on. See [[Diagnostics and Troubleshooting]].
 
 **Note:** Grounding DINO does not keep searching throughout the clip. It makes proposals once, on the chosen starting frame. A fish appearing later will not trigger a new Grounding DINO proposal.
 
@@ -46,9 +46,9 @@ Conventional CV can also discover moving candidates from frame differences and o
 
 Its motion checks can also acquire additional objects during processing, without running Grounding DINO again.
 
-Camera movement, slow fish and moving reef features can confuse this process; see [Tracking Fish](tracking-fish.md) for the tracking algorithm and its limitations.
+Camera movement, slow fish and moving reef features can confuse this process; see [[Tracking Fish]] for the tracking algorithm and its limitations.
 
-For further detail, see [Tracking Fish](tracking-fish.md).
+For further detail, see [[Tracking Fish]].
 
 ## A Few Decisions that Matter
 
@@ -57,4 +57,4 @@ For further detail, see [Tracking Fish](tracking-fish.md).
 - Use review rather than automatically accepting every model proposal when inspecting new footage.
 - Remember that reviewed Grounding DINO proposals can start either **Conventional CV** or **SAM 2** tracking in the current desktop app.
 
-Conventional CV can optionally acquire additional moving objects during processing using its *separate* motion detector; this does not mean Grounding DINO runs again. See [Tracking Fish](tracking-fish.md).
+Conventional CV can optionally acquire additional moving objects during processing using its *separate* motion detector; this does not mean Grounding DINO runs again. See [[Tracking Fish]].
