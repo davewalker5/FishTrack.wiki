@@ -81,7 +81,7 @@ The most important settings are:
 - **Maximum proposals** — limiting the number of starting boxes
 - **Review preference** — whether proposals should be reviewed before tracking starts
 
-The initial settings are a useful starting point. Grounding DINO proposes candidate boxes; **it does not track fish**. See [Finding Fish](finding-fish.md) for the significance of the proposal scores.
+The initial settings are a useful starting point. Grounding DINO proposes candidate boxes; **it does not track fish**. See [[Finding Fish]] for the significance of the proposal scores.
 
 ## 7. Adjust Motion Settings if Using Conventional CV
 
@@ -164,7 +164,7 @@ If the result is not what you expected, try again with a shorter interval or cha
 
 ## A Useful Comparison After Your First Run
 
-Once you have inspected the result, try the same video interval and starting selections with **Conventional CV** to compare tracking behaviour. Change one parameter at a time so the effect is easier to understand. For an explanation of the two approaches, see [Tracking Fish](tracking-fish.md).
+Once you have inspected the result, try the same video interval and starting selections with **Conventional CV** to compare tracking behaviour. Change one parameter at a time so the effect is easier to understand. For an explanation of the two approaches, see [[Tracking Fish]].
 
 ## If Something Goes Wrong
 
@@ -178,4 +178,4 @@ Useful things to check include:
 - Whether the selected duration is too long, especially for SAM 2
 - Whether a missing model or dependency has been reported
 
-For more detailed help, see [Diagnostics and Troubleshooting](diagnostics-and-troubleshooting.md).
+For more detailed help, see [[Diagnostics and Troubleshooting]].
