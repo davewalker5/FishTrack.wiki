@@ -31,12 +31,12 @@ FishTrack makes these competing methods available for experimentation rather tha
 ## Explore the Project
 
 - **[[Installation and Development Environment]]** explains how to set up and launch FishTrack.
-- **[Process a Video with FishTrack](process-a-video-with-fishtrack.md)** walks through a complete desktop processing run.
-- **[Finding Fish](finding-fish.md)** describes Grounding DINO proposals, manual selections and motion-based acquisition.
-- **[Tracking Fish](tracking-fish.md)** explains Conventional CV and SAM 2, including when to try each method.
-- **[Settings and Configuration](settings-and-configuration.md)** provides the GUI settings overview and CLI reference.
-- **[Diagnostics and Troubleshooting](diagnostics-and-troubleshooting.md)** explains how to investigate problems and read diagnostic outputs.
-- **[Architecture and Processing Pipeline](architecture-and-processing-pipeline.md)** outlines the internal components and execution sequence.
+- **[[Process a Video with FishTrack]]** walks through a complete desktop processing run.
+- **[[Finding Fish]]** describes Grounding DINO proposals, manual selections and motion-based acquisition.
+- **[[Tracking Fish]]** explains Conventional CV and SAM 2, including when to try each method.
+- **[[Settings and Configuration]]** provides the GUI settings overview and CLI reference.
+- **[[Diagnostics and Troubleshooting]]** explains how to investigate problems and read diagnostic outputs.
+- **[[Architecture and Processing Pipeline]]** outlines the internal components and execution sequence.
 
 ## Limitations
 
