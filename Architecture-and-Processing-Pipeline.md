@@ -1,4 +1,4 @@
-FishTrack separates its **PySide6 desktop interface** from the underlying video-processing engine. The same engine can be called from the command line, keeping interface-specific behaviour out of the core algorithms. This page describes the responsibilities and control flow; detailed algorithm behaviour is covered in [Finding Fish](finding-fish.md) and [Tracking Fish](tracking-fish.md).
+FishTrack separates its **PySide6 desktop interface** from the underlying video-processing engine. The same engine can be called from the command line, keeping interface-specific behaviour out of the core algorithms. This page describes the responsibilities and control flow; detailed algorithm behaviour is covered in [[Finding Fish]] and [[Tracking Fish]].
 
 <img src="https://github.com/davewalker5/FishTrack/blob/main/diagrams/fishtrack-workflow.png" alt="FishTrack architecture at a glance" width="100%">
 
@@ -24,7 +24,7 @@ The acquisition and tracking stages are **not interchangeable**. Grounding DINO 
 5. **Annotate and diagnose.** Draw frames for preview and output, and record optional diagnostic information.
 6. **Publish safely.** Finish the temporary MP4, verify that it can be decoded and publish it only on success. On cancellation or failure, do not publish an incomplete output video.
 
-See [Process a Video with FishTrack](process-a-video-with-fishtrack.md) for the user-facing version of these steps.
+See [[Process a Video with FishTrack]] for the user-facing version of these steps.
 
 ## Desktop Interface and Worker Execution
 
@@ -38,10 +38,10 @@ Cancellation is cooperative: an inference operation already underway may finish 
 
 **SAM 2** uses accepted starting ROIs to initialise its video predictor and generates masks through a bounded interval. It does not use the conventional camera-aligned motion masks or CSRT parameters. Its own model, device and minimum-mask-area settings apply to SAM 2 rather than Conventional CV.
 
-These boundaries are important when comparing runs: the same starting selections can be supplied to either tracker, but backend-specific settings are not equivalent. See [Tracking Fish](tracking-fish.md) and [Settings and Configuration](settings-and-configuration.md).
+These boundaries are important when comparing runs: the same starting selections can be supplied to either tracker, but backend-specific settings are not equivalent. See [[Tracking Fish]] and [[Settings and Configuration]].
 
 ## Files, Configuration and Diagnostics
 
 Packaged desktop defaults are maintained separately from saved preferences. Preferences and logs are stored in OS-standard Qt application locations. Diagnostic outputs, when requested, belong to the processing run and differ by backend: proposal JSON/JPG for Grounding DINO, motion masks and statistics for Conventional CV, and masks and per-object statistics for SAM 2.
 
-The main exported file is an annotated, video-only MP4. The temporary-output and validation stages protect the original recording and avoid publishing incomplete results. See [Diagnostics and Troubleshooting](diagnostics-and-troubleshooting.md) for diagnostic filenames, log locations and output details.
+The main exported file is an annotated, video-only MP4. The temporary-output and validation stages protect the original recording and avoid publishing incomplete results. See [[Diagnostics and Troubleshooting]] for diagnostic filenames, log locations and output details.
