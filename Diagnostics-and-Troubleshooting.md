@@ -25,7 +25,7 @@ Before changing lots of settings, try a simple, repeatable test:
 4. If possible, process **the same selection** with Conventional CV and SAM 2
 5. Look for the point where the unexpected result first appears: proposal, review, tracking or export
 
-Changing one setting at a time makes the results easier to interpret. See [Settings and Configuration](settings-and-configuration.md) for the available controls.
+Changing one setting at a time makes the results easier to interpret. See [[Settings and Configuration]] for the available controls.
 
 ## What FishTrack Saves
 
