@@ -40,7 +40,7 @@ When a track is being followed visually rather than supported by a fresh motion 
 
 Coral texture, low-contrast fish, changes in viewing angle, overlapping animals, *parallax* (nearby and distant reef features moving differently as the camera moves), and abrupt turns can all confuse motion detection or appearance tracking. The tracker may reject a correct observation, lose the fish or drift onto a similar-looking object.
 
-The pipeline is configurable and useful for experimentation, but it has **not been validated as a reliable fish detector**. See [Finding Fish](finding-fish.md) for the different starting-region methods and [Diagnostics and Troubleshooting](diagnostics-and-troubleshooting.md) for interpreting observed failures.
+The pipeline is configurable and useful for experimentation, but it has **not been validated as a reliable fish detector**. See [[Finding Fish]] for the different starting-region methods and [[Diagnostics and Troubleshooting]] for interpreting observed failures.
 
 ---
 
@@ -58,7 +58,7 @@ These outlines can be more closely shaped to the fish, but they remain model pre
 
 SAM 2 requires a starting region. You can draw a rectangle manually or accept a rectangle proposed by **Grounding DINO**. The accepted selections establish the initial tracking IDs; SAM 2 then attempts to follow those objects through subsequent frames.
 
-Grounding DINO's role ends with the initial proposals. **SAM 2 performs the tracking**, not Grounding DINO. See [Finding Fish](finding-fish.md) for the selection and review process.
+Grounding DINO's role ends with the initial proposals. **SAM 2 performs the tracking**, not Grounding DINO. See [[Finding Fish]] for the selection and review process.
 
 ### What the Model Remembers
 
@@ -86,7 +86,7 @@ SAM 2 has its own tracking logic. Conventional CV settings—including camera-mo
 
 ### Diagnostics and Handling Failures
 
-When enabled, SAM 2 diagnostics include predicted mask images and `sam2-statistics.csv` with per-frame object status, mask area and bounding box information. See [Diagnostics and Troubleshooting](diagnostics-and-troubleshooting.md) for the status values (`visible`, `no_mask` and `below_min_area`) and how to interpret them.
+When enabled, SAM 2 diagnostics include predicted mask images and `sam2-statistics.csv` with per-frame object status, mask area and bounding box information. See [[Diagnostics and Troubleshooting]] for the status values (`visible`, `no_mask` and `below_min_area`) and how to interpret them.
 
 FishTrack checks for missing or out-of-order model predictions. On cancellation or failure, it cleans up temporary staged frames and the incomplete output video.
 
@@ -113,4 +113,4 @@ To investigate the differences yourself, use the **same video interval and start
 
 Remember: **more annotations are not necessarily more correct annotations**. A tracker that stops when uncertain may be more useful for some investigations than one that continues to follow the wrong object.
 
-For a reproducible comparison, use the same starting selections, record your settings and consult [Diagnostics and Troubleshooting](diagnostics-and-troubleshooting.md) when analysing failures.
+For a reproducible comparison, use the same starting selections, record your settings and consult [[Diagnostics and Troubleshooting]] when analysing failures.
