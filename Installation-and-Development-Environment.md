@@ -1,55 +1,47 @@
-## Standard Setup
+**FishTrack** is an experimental desktop application for finding and following fish in recorded underwater video. It was developed using reef footage where the camera moves, fish cross complex backgrounds, and animals can turn or disappear behind coral.
 
-These instructions assume you have cloned the FishTrack repository and are working from its root directory. From a fresh checkout, with Git, network access, and Python 3.12/3.13 or `uv` available:
+FishTrack can propose fish in a chosen starting frame, let you select them manually, and follow accepted regions using conventional computer vision or **SAM 2**. It produces a separate annotated MP4 showing the results. The original video is not changed.
 
-```bash
-./scripts/make-venv.sh
-```
+<img src="https://github.com/davewalker5/FishTrack/blob/main/diagrams/fishtrack-workflow.png" alt="FishTrack workflow at a glance" width="100%">
 
-The setup installs the runtime dependencies and downloads the default Tiny SAM 2 and Grounding DINO models. It can require **several GB** of disk space including caches and environment files. A compatible environment and existing checkpoints are reused; an incompatible environment produces an error rather than being silently removed. If `uv` manages Python, its runtime is placed under `.runtime/`.
+## Why the Reef is Difficult
 
-To select a different compatible Python interpreter, set the **`FISHTRACK_PYTHON`** environment variable before running setup. Once the models are installed, normal inference runs locally; processing does not upload the footage.
+A reef can look almost still in a single photograph. In moving footage, the scene is anything but still: fish turn and cross one another, coral fills the background, the camera pans as the observer swims, light and suspended material shift through the water.
 
-## Compatibility and Tested Environment
+A camera carried by a swimmer rarely remains completely still. A sideways movement makes much of the reef seem to travel across the image. Different coral structures sit at different distances, so they may appear to move by different amounts — an effect called _parallax_. Suspended particles and changes in illumination complicate matters further.
 
-FishTrack has been developed and tested in the following environment:
+In conventional motion detection, differences between consecutive frames can suggest where movement occurred. But such differences do not automatically distinguish a fish from a moving camera, vegetation or light rippling over coral.
 
-| Component         | Tested configuration |
-| ----------------- | -------------------- |
-| Operating system  | macOS Tahoe 26.6.2   |
-| Python            | 3.12.14              |
-| Processing device | CPU                  |
-| Grounding DINO    | Tiny                 |
-| SAM 2             | SAM 2.1 Tiny         |
+Following a particular fish is therefore surprisingly difficult. Even when it is obvious to a human that a fish is moving, a computer must decide which part of the image belongs to the fish, where that region has moved, and whether a region in the next frame represents the same individual.
 
-The environment builder supports **Python 3.12 and 3.13**, selecting an available compatible interpreter or using `uv` to provision Python 3.12. The project's Python dependencies are defined in `pyproject.toml`, including pinned versions of PyTorch, TorchVision and Transformers and a specific SAM 2 source revision.
+## Three Useful Ideas
 
-**Hardware acceleration:** CPU processing has been tested. Apple Metal Performance Shaders (MPS) and NVIDIA CUDA are selectable processing options, but have not been validated as part of the tested configuration.
+**Detection** asks *where is something?* Grounding DINO is a text-guided detector. Given a description such as `fish.`, it examines the initial video frame for objects that appear to match that description, then draws rectangular regions of interest around possible matches. These are suggestions rather than confirmed detections, so the user can review and adjust them before tracking begins.
 
-**Other platforms:** FishTrack may operate on other operating systems and compatible hardware, but these configurations have not been tested. The environment described above should therefore be regarded as the reference configuration for v1.0.0 rather than a guarantee of compatibility across platforms.
+**Tracking** asks *where did it go?* A conventional tracker may follow a region's visual appearance and predicted motion, while SAM 2 maintains a video prediction for a selected object.
 
-## Starting the Desktop Application
+**Segmentation** asks *which pixels appear to belong to it?* SAM 2 produces a mask, an image-like map separating its predicted object region from the surroundings. A mask is not inherently a verified biological boundary.
 
-The normal way to open the application from the project root is:
+## Why an Algorithm Can be Wrong
 
-```bash
-./scripts/run.sh
-```
+A fish may disappear behind coral, turn so that its appearance changes, or pass near another similar fish. A method may follow the wrong object, lose the track, or continue drawing an inaccurate region. These are not necessarily obvious in an attractive annotated video.
 
-Alternatively, use the installed `fishtrack-ui` command or:
+FishTrack makes these competing methods available for experimentation rather than assuming any one of them solves the problem.
 
-```bash
-venv/bin/python -m fishtrack.gui
-```
+## Explore the Project
 
-## Development and Command-Line Entry Points
+- **[[Installation and Development Environment]]** explains how to set up and launch FishTrack.
+- **[Process a Video with FishTrack](process-a-video-with-fishtrack.md)** walks through a complete desktop processing run.
+- **[Finding Fish](finding-fish.md)** describes Grounding DINO proposals, manual selections and motion-based acquisition.
+- **[Tracking Fish](tracking-fish.md)** explains Conventional CV and SAM 2, including when to try each method.
+- **[Settings and Configuration](settings-and-configuration.md)** provides the GUI settings overview and CLI reference.
+- **[Diagnostics and Troubleshooting](diagnostics-and-troubleshooting.md)** explains how to investigate problems and read diagnostic outputs.
+- **[Architecture and Processing Pipeline](architecture-and-processing-pipeline.md)** outlines the internal components and execution sequence.
 
-The desktop application is built with **PySide6**, while the processing engine is also available independently of the GUI. From the repository root, inspect the available command-line parameters with:
+## Limitations
 
-```bash
-venv/bin/python -m fishtrack --help
-```
+FishTrack is a tool for **exploration and visual annotation**, not a validated system for estimating populations, measuring fish speed, or identifying species. A convincing-looking outline is still a model or algorithm output; it does not prove that the same animal has been followed correctly.
 
-The installed `fishtrack` command or `venv/bin/python main.py` provide the same CLI interface. See [Settings and Configuration](settings-and-configuration.md) for the documented arguments and their defaults.
+## Example footage and licensing
 
-The desktop application's packaged settings are in `src/config/defaults/ui.json`, with user preferences stored separately in an operating-system Qt configuration directory. Refer to [Architecture and Processing Pipeline](architecture-and-processing-pipeline.md) for the division between the GUI, processing worker and backends.
+The application source code is distributed under the repository's **MIT licence**. Example underwater footage may be distributed separately under **Creative Commons Attribution 4.0 International (CC BY 4.0)**; check the licence in the example-video folder and credit the footage creator accordingly. The footage licence does not replace the code licence.
