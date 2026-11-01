@@ -115,4 +115,4 @@ These Conventional CV controls do not apply to SAM 2's segmentation predictor.
 
 For safety, the CLI refuses an existing output path and never overwrites the source footage.
 
-See [Diagnostics and Troubleshooting](diagnostics-and-troubleshooting.md) for the files produced by each processing method, or [Finding Fish](finding-fish.md) and [Tracking Fish](tracking-fish.md) for the workflows these settings control.
+See [[Diagnostics and Troubleshooting]] for the files produced by each processing method, or [[Finding Fish]] and [[Tracking Fish]] for the workflows these settings control.
